@@ -1,0 +1,1 @@
+sensor: Sensors.Si7021WithCrc @ i2c1 0x40

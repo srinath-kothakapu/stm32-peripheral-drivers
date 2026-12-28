@@ -1,0 +1,16 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - run: make && make test-host
+      - name: Install Renode
+        run: |
+          mkdir ~/renode
+          curl -sSfL https://github.com/renode/renode/releases/download/v1.16.1/renode-1.16.1.linux-portable-dotnet.tar.gz | tar xz -C ~/renode --strip-components=1
+          python3 -m venv ~/venv && ~/venv/bin/pip install -q -r ~/renode/tests/requirements.txt
+      - run: PATH=~/venv/bin:$PATH make test-renode RENODE_TEST=$HOME/renode/renode-test
+      - run: make report
