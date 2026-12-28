@@ -1,5 +1,7 @@
 # STM32 peripheral drivers
 
+[![tests](https://github.com/srinath-kothakapu/stm32-peripheral-drivers/actions/workflows/ci.yml/badge.svg)](https://github.com/srinath-kothakapu/stm32-peripheral-drivers/actions/workflows/ci.yml)
+
 GPIO, UART, SPI, I2C and timer drivers for the STM32F446 (NUCLEO-F446RE), written in C directly on the registers, without HAL. A small application uses all of them: it reads a Si7021 temperature sensor over I2C, writes to a flash memory over SPI, and is controlled over the serial port.
 
 | Driver | What it does |
